@@ -7,25 +7,25 @@ dependencies {
     implementation(project(":common:events"))
 
     // logging
-    implementation(Libs.slf4j_api)
+    implementation(libs.slf4j.api)
 
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
-    implementation(Libs.arrow)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
+    implementation(libs.arrow)
 
     // test
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.kotest_arrow)
-    testImplementation(Libs.junit_engine)
-    testImplementation(Libs.junit_params)
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.kotest.arrow)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.junit.params)
 
     testImplementation(testFixtures(project(":common:types")))
     testImplementation(testFixtures(project(":shop:domain")))
 
     testFixturesImplementation(testFixtures(project(":common:types")))
     testFixturesImplementation(testFixtures(project(":shop:domain")))
-    testFixturesImplementation(Libs.arrow)
-    testFixturesImplementation(Libs.kotest_junit)
+    testFixturesImplementation(libs.arrow)
+    testFixturesImplementation(libs.kotest.junit)
 }

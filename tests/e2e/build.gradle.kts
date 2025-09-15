@@ -1,11 +1,11 @@
 plugins {
-    id(Plugins.allure) version PluginVers.allure
+    alias(libs.plugins.allure)
 }
 
 allure {
     adapter {
-        version.set(PluginVers.allure_cli)
-        allureJavaVersion.set(PluginVers.allure_java)
+        version.set(libs.versions.allureCli)
+        allureJavaVersion.set(libs.versions.allureJava)
 
         frameworks {
             junit5 {
@@ -24,33 +24,33 @@ configurations {
 dependencies {
 
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
-    implementation(Libs.arrow)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
+    implementation(libs.arrow)
 
     // test
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.kotest_arrow)
-    testImplementation(Libs.junit_engine)
-    testImplementation(Libs.junit_params)
-    testImplementation(Libs.testcontainers_core)
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.kotest.arrow)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.junit.params)
+    testImplementation(libs.testcontainers.core)
     testImplementation(project(":tests:common"))
 
-    testImplementation(Libs.kbdd)
-    testImplementation(Libs.rest_assured)
-    testImplementation(Libs.jackson_kotlin)
-    testImplementation(Libs.jackson_databind)
-    testImplementation(Libs.jfix_corounit_allure)
-    testImplementation(Libs.jfix_corounit_engine)
-    testImplementation(Libs.koin)
-    testImplementation(Libs.commons_net)
+    testImplementation(libs.kbdd)
+    testImplementation(libs.rest.assured)
+    testImplementation(libs.jackson.kotlin)
+    testImplementation(libs.jackson.databind)
+    testImplementation(libs.jfix.corounit.allure)
+    testImplementation(libs.jfix.corounit.engine)
+    testImplementation(libs.koin)
+    testImplementation(libs.commons.net)
     testImplementation(testFixtures(project(":shop:application")))
 
-    testFixturesImplementation(Libs.faker)
+    testFixturesImplementation(libs.faker)
     testFixturesImplementation(testFixtures(project(":shop:application")))
-    testFixturesImplementation(Libs.kbdd)
-    testFixturesImplementation(Libs.commons_net)
+    testFixturesImplementation(libs.kbdd)
+    testFixturesImplementation(libs.commons.net)
 }
 
 tasks.withType<Test> {

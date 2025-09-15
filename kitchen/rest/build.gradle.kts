@@ -1,7 +1,7 @@
 project.base.archivesName.set("kitchen-rest")
 
-plugins{
-    id(Plugins.spring_kotlin) version PluginVers.spring_kotlin
+plugins {
+    alias(libs.plugins.spring.kotlin)
 }
 
 dependencies {
@@ -12,30 +12,30 @@ dependencies {
     implementation(project(":kitchen:usecase"))
 
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
-    implementation(Libs.arrow)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
+    implementation(libs.arrow)
 
     // spring
-    implementation(Libs.spring_boot_starter_web)
-    implementation(Libs.spring_boot_started_hateoas)
+    implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.started.hateoas)
 
     // swagger
-    implementation(Libs.swagger)
+    implementation(libs.swagger)
 
     // jackson
-    implementation(Libs.jackson_kotlin)
+    implementation(libs.jackson.kotlin)
 
     // test
-    testImplementation(Libs.spring_boot_starter_test) {
+    testImplementation(libs.spring.boot.starter.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
 
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.kotest_arrow)
-    testImplementation(Libs.junit_engine)
-    testImplementation(Libs.junit_params)
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.kotest.arrow)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.junit.params)
 
     testImplementation(testFixtures(project(":common:types")))
     testImplementation(testFixtures(project(":common:rest")))
@@ -46,6 +46,6 @@ dependencies {
     testFixturesImplementation(testFixtures(project(":common:rest")))
     testFixturesImplementation(testFixtures(project(":kitchen:domain")))
     testFixturesImplementation(testFixtures(project(":kitchen:usecase")))
-    testFixturesImplementation(Libs.arrow)
-    testFixturesImplementation(Libs.kotest_junit)
+    testFixturesImplementation(libs.arrow)
+    testFixturesImplementation(libs.kotest.junit)
 }

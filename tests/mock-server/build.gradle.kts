@@ -1,31 +1,31 @@
 plugins {
-    id(Plugins.spring_boot) version PluginVers.spring_boot
-    id(Plugins.spring_dependency_management) version PluginVers.spring_dependency_management
-    id(Plugins.spring_kotlin) version PluginVers.spring_kotlin
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+    alias(libs.plugins.spring.kotlin)
 }
 
 dependencies {
 
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
 
     // spring
-    implementation(Libs.spring_boot_starter_web)
+    implementation(libs.spring.boot.starter.web)
 
     // jackson
-    implementation(Libs.jackson_kotlin)
+    implementation(libs.jackson.kotlin)
 
     // logging
-    implementation(Libs.slf4j_api)
+    implementation(libs.slf4j.api)
 
     // test
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.junit_engine)
-    testImplementation(Libs.junit_params)
-    testImplementation(Libs.pact_provider)
-    testImplementation(Libs.spring_boot_starter_test) {
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.junit.params)
+    testImplementation(libs.pact.provider)
+    testImplementation(libs.spring.boot.starter.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
 }

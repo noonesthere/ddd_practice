@@ -1,11 +1,9 @@
-import org.springframework.boot.gradle.tasks.bundling.BootJar
-
 project.base.archivesName.set("shop-application")
 
 plugins {
-    id(Plugins.spring_boot) version PluginVers.spring_boot
-    id(Plugins.spring_dependency_management) version PluginVers.spring_dependency_management
-    id(Plugins.spring_kotlin) version PluginVers.spring_kotlin
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+    alias(libs.plugins.spring.kotlin)
 }
 
 dependencies {
@@ -26,48 +24,48 @@ dependencies {
     implementation(project(":shop:rest"))
 
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
 
     // spring
-    implementation(Libs.spring_boot_starter_web)
-    implementation(Libs.spring_boot_starter_thymeleaf)
-    implementation(Libs.spring_boot_starter_logging)
-    implementation(Libs.spring_boot_starter_jdbc)
-    implementation(Libs.spring_boot_starter_amqp)
+    implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.starter.thymeleaf)
+    implementation(libs.spring.boot.starter.logging)
+    implementation(libs.spring.boot.starter.jdbc)
+    implementation(libs.spring.boot.starter.amqp)
 
     // swagger
-    implementation(Libs.swagger)
-    implementation(Libs.swagger_ui)
+    implementation(libs.swagger)
+    implementation(libs.swagger.ui)
 
     // jackson
-    implementation(Libs.jackson_kotlin)
+    implementation(libs.jackson.kotlin)
 
     // arrow
-    implementation(Libs.arrow)
+    implementation(libs.arrow)
 
     // table
-    implementation(Libs.ascii_table)
+    implementation(libs.ascii.table)
 
     // logging
-    implementation(Libs.slf4j_api)
+    implementation(libs.slf4j.api)
 
     // database
-    implementation(Libs.postgresql)
+    implementation(libs.postgresql)
 
     // test
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.kotest_arrow)
-    testImplementation(Libs.junit_engine)
-    testImplementation(Libs.junit_params)
-    testImplementation(Libs.spring_boot_starter_test) {
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.kotest.arrow)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.junit.params)
+    testImplementation(libs.spring.boot.starter.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
-    testImplementation(Libs.arch_unit)
-    testImplementation(Libs.commons_net)
-    testImplementation(Libs.testcontainers_rabbit)
-    testImplementation(Libs.spring_rabbit_test)
+    testImplementation(libs.arch.unit)
+    testImplementation(libs.commons.net)
+    testImplementation(libs.testcontainers.rabbit)
+    testImplementation(libs.spring.rabbit.test)
 
     testImplementation(testFixtures(project(":common:types")))
     testImplementation(testFixtures(project(":shop:domain")))
@@ -80,14 +78,14 @@ dependencies {
     testFixturesImplementation(project(":shop:in-memory-persistence"))
     testFixturesImplementation(project(":shop:postgres-persistence"))
     testFixturesImplementation(project(":common:events"))
-    testFixturesImplementation(Libs.arrow)
-    testFixturesImplementation(Libs.kotest_junit)
-    testFixturesImplementation(Libs.commons_net)
-    testFixturesImplementation(Libs.spring_boot_starter_test) {
+    testFixturesImplementation(libs.arrow)
+    testFixturesImplementation(libs.kotest.junit)
+    testFixturesImplementation(libs.commons.net)
+    testFixturesImplementation(libs.spring.boot.starter.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
-    testFixturesImplementation(Libs.spring_boot_starter_web)
-    testFixturesImplementation(Libs.spring_boot_starter_amqp)
+    testFixturesImplementation(libs.spring.boot.starter.web)
+    testFixturesImplementation(libs.spring.boot.starter.amqp)
 
 }
 

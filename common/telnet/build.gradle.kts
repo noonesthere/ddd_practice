@@ -1,11 +1,11 @@
 dependencies {
 
     // logging
-    implementation(Libs.slf4j_api)
+    implementation(libs.slf4j.api)
 
     // test
-    testImplementation(Libs.testng)
-    testImplementation(Libs.commons_net)
+    testImplementation(libs.testng)
+    testImplementation(libs.commons.net)
 }
 
 tasks{

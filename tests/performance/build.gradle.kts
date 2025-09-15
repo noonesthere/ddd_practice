@@ -1,19 +1,19 @@
 plugins {
-    id(Plugins.gatling) version PluginVers.gatling
+    alias(libs.plugins.gatling)
 }
 
 dependencies {
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
 
     // test
     gatlingImplementation(project(":tests:common"))
-    gatlingImplementation(Libs.testcontainers_core)
-    gatlingImplementation(Libs.rest_assured)
-    gatlingImplementation(Libs.rest_assured_kotlin)
-    gatlingImplementation(Libs.faker)
+    gatlingImplementation(libs.testcontainers.core)
+    gatlingImplementation(libs.rest.assured)
+    gatlingImplementation(libs.rest.assured.kotlin)
+    gatlingImplementation(libs.faker)
 }
 
 gatling {

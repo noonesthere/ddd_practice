@@ -1,33 +1,33 @@
 project.base.archivesName.set("common-rest")
 
 plugins {
-    id(Plugins.spring_kotlin) version PluginVers.spring_kotlin
+    alias(libs.plugins.spring.kotlin)
 }
 
 dependencies {
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.arrow)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.arrow)
 
     // spring
-    implementation(Libs.spring_boot_starter_web)
-    implementation(Libs.spring_boot_started_hateoas)
+    implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.started.hateoas)
 
     // jackson
-    implementation(Libs.jackson_kotlin)
+    implementation(libs.jackson.kotlin)
 
     // tests
 
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.spring_boot_starter_test) {
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.spring.boot.starter.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
-    testImplementation(Libs.spring_boot_starter_web)
-    testImplementation(Libs.spring_boot_started_hateoas)
+    testImplementation(libs.spring.boot.starter.web)
+    testImplementation(libs.spring.boot.started.hateoas)
 
-    testFixturesImplementation(Libs.spring_boot_starter_test) {
+    testFixturesImplementation(libs.spring.boot.starter.test) {
         exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
     }
-    testFixturesImplementation(Libs.spring_boot_starter_web)
-    testFixturesImplementation(Libs.arrow)
+    testFixturesImplementation(libs.spring.boot.starter.web)
+    testFixturesImplementation(libs.arrow)
 }

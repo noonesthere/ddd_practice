@@ -1,7 +1,7 @@
 project.base.archivesName.set("shop-crm")
 
 plugins {
-    id(Plugins.spring_kotlin) version PluginVers.spring_kotlin
+    alias(libs.plugins.spring.kotlin)
 }
 
 dependencies {
@@ -11,30 +11,30 @@ dependencies {
     implementation(project(":shop:usecase"))
 
     // kotlin
-    implementation(Libs.kotlin_jdk8)
-    implementation(Libs.kotlin_reflect)
-    implementation(Libs.kotlin_stdlib)
-    implementation(Libs.arrow)
+    implementation(libs.kotlin.jdk8)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlin.stdlib)
+    implementation(libs.arrow)
 
     // spring
-    implementation(Libs.spring_boot_starter_web)
+    implementation(libs.spring.boot.starter.web)
 
     // swagger
-    implementation(Libs.swagger)
+    implementation(libs.swagger)
 
     // jackson
-    implementation(Libs.jackson_kotlin)
+    implementation(libs.jackson.kotlin)
 
     //
-    implementation(Libs.resilience4j_circuitbreaker)
-    implementation(Libs.resilience4j_bulkhead)
+    implementation(libs.resilience4j.circuitbreaker)
+    implementation(libs.resilience4j.bulkhead)
 
-    testImplementation(Libs.kotest_junit)
-    testImplementation(Libs.kotest_arrow)
-    testImplementation(Libs.junit_engine)
-    testImplementation(Libs.junit_params)
-    testImplementation(Libs.pact_consumer)
-    testImplementation(Libs.wiremock)
+    testImplementation(libs.kotest.junit)
+    testImplementation(libs.kotest.arrow)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.junit.params)
+    testImplementation(libs.pact.consumer)
+    testImplementation(libs.wiremock)
 
     testImplementation(testFixtures(project(":common:types")))
     testImplementation(testFixtures(project(":shop:domain")))
@@ -43,8 +43,8 @@ dependencies {
     testFixturesImplementation(testFixtures(project(":common:types")))
     testFixturesImplementation(testFixtures(project(":shop:domain")))
     testFixturesImplementation(testFixtures(project(":shop:usecase")))
-    testFixturesImplementation(Libs.arrow)
-    testFixturesImplementation(Libs.kotest_junit)
-    testFixturesImplementation(Libs.wiremock)
-    testFixturesImplementation(Libs.pact_consumer)
+    testFixturesImplementation(libs.arrow)
+    testFixturesImplementation(libs.kotest.junit)
+    testFixturesImplementation(libs.wiremock)
+    testFixturesImplementation(libs.pact.consumer)
 }

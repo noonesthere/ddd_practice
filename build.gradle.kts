@@ -1,15 +1,17 @@
+import org.gradle.accessors.dm.LibrariesForLibs
+
+val libx = the<LibrariesForLibs>()
+
 val parentProjectDir = projectDir
 
 plugins {
-    id(Plugins.kotlin) version PluginVers.kotlin apply false
-    id(Plugins.detekt) version PluginVers.detekt
-    id(Plugins.update_dependencies) version PluginVers.update_dependencies
-    id(Plugins.owasp_dependencies) version PluginVers.owasp_dependencies
-    id(Plugins.pitest) version PluginVers.pitest apply false
+    alias(libs.plugins.kotlin) apply false
+    alias(libs.plugins.detektd)
+    alias(libs.plugins.update.dependencies)
+    alias(libs.plugins.owasp.dependencies)
+    alias(libs.plugins.pitest) apply false
 }
-
 subprojects {
-
     configurations.all {
         resolutionStrategy {
             eachDependency {
@@ -24,13 +26,13 @@ subprojects {
 
     apply {
         plugin("java")
-        plugin(Plugins.kotlin)
-        plugin(Plugins.detekt)
+        plugin(libx.plugins.kotlin.get().pluginId)
+        plugin(libx.plugins.detektd.get().pluginId)
         plugin("jacoco")
-        plugin(Plugins.update_dependencies)
-        plugin(Plugins.owasp_dependencies)
-        plugin(Plugins.pitest)
-        plugin(Plugins.javaTestFixtures)
+        plugin(libx.plugins.update.dependencies.get().pluginId)
+        plugin(libx.plugins.owasp.dependencies.get().pluginId)
+        plugin(libx.plugins.pitest.get().pluginId)
+        plugin(libx.plugins.javaTestFixtures.get().pluginId)
     }
 
     repositories {
@@ -48,7 +50,7 @@ subprojects {
         }
 
         dependencies {
-            detektPlugins("${Plugins.detekt_formatting}:${PluginVers.detekt_formatting}")
+            detektPlugins(libx.detekt.formatting)
         }
     }
 

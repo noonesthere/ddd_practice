@@ -1,0 +1,132 @@
+[versions]
+kotlinVersion = "1.9.10"
+
+#libs versions
+springBoot = "2.6.1"
+swagger = "3.0.0"
+junit = "5.7.1"
+kotest = "5.0.2"
+kotestArrow = "1.2.0"
+jackson = "2.13.0"
+arrow = "1.0.1"
+telnet = "1.1"
+slf4j = "1.7.32"
+asciiTable = "1.2.0"
+postgresql = "42.3.1"
+liquibase = "4.6.1"
+testng = "7.3.0"
+commonsNet = "3.8.0"
+archUnit = "0.22.0"
+faker = "1.0.2"
+testcontainers = "1.16.2"
+pact = "4.3.2"
+wiremock = "2.31.0"
+resilience4jCircuitbreaker = "1.7.1"
+resilience4jBulkhead = "1.7.1"
+kbdd = "1.1.1"
+koin = "3.5.0"
+restAssured = "4.4.0"
+corounit = "1.1.1"
+springRabbitTest = "2.4.0"
+halExplorer = "1.0.1"
+
+
+#plugins versions
+detekt = "1.23.3"
+detektFormatting = "1.23.3"
+springDependencyManagement = "1.0.11.RELEASE"
+# spring_kotlin = kotlinVersion
+updateDependencies = "0.36.0"
+owaspDependencies = "6.1.0"
+pitest = "1.7.0"
+allure = "2.9.6"
+allureCli = "2.15.0"
+allureJava = "2.15.0"
+gatling = "3.9.5.6"
+
+[libraries]
+kotlin-stdlib = { module =  "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlinVersion" }
+kotlin-jdk8 = { module =  "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlinVersion" }
+kotlin-reflect = { module =  "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlinVersion" }
+arrow = { module =  "io.arrow-kt:arrow-core", version.ref = "arrow" }
+
+# Jackson
+jackson-kotlin = { module =  "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
+jackson-databind = { module =  "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+
+# Spring
+spring-boot-starter-web = { module =  "org.springframework.boot:spring-boot-starter-web", version.ref = "springBoot" }
+spring-boot-starter-jdbc = { module =  "org.springframework.boot:spring-boot-starter-jdbc", version.ref = "springBoot" }
+spring-boot-starter-logging = { module =  "org.springframework.boot:spring-boot-starter-logging", version.ref = "springBoot" }
+spring-boot-starter-test = { module =  "org.springframework.boot:spring-boot-starter-test", version.ref = "springBoot" }
+spring-boot-starter-thymeleaf = { module =  "org.springframework.boot:spring-boot-starter-thymeleaf", version.ref = "springBoot" }
+
+spring-boot-started-hateoas = { module =  "org.springframework.boot:spring-boot-starter-hateoas", version.ref = "springBoot" }
+
+spring-boot-starter-amqp = { module =  "org.springframework.boot:spring-boot-starter-amqp", version.ref = "springBoot" }
+
+swagger = { module =  "io.springfox:springfox-boot-starter", version.ref = "swagger" }
+swagger-ui = { module =  "io.springfox:springfox-swagger-ui", version.ref = "swagger" }
+
+# Logging
+slf4j-api = { module =  "org.slf4j:slf4j-api", version.ref = "slf4j" }
+
+# Table
+ascii-table = { module =  "com.github.freva:ascii-table", version.ref = "asciiTable" }
+
+# Tests
+junit-params = { module =  "org.junit.jupiter:junit-jupiter-params", version.ref = "junit" }
+junit-engine = { module =  "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit" }
+kotest-junit = { module =  "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
+kotest-arrow = { module =  "io.kotest.extensions:kotest-assertions-arrow-jvm", version.ref = "kotestArrow" }
+arch-unit = { module =  "com.tngtech.archunit:archunit-junit5", version.ref = "archUnit" }
+faker = { module =  "com.github.javafaker:javafaker", version.ref = "faker" }
+testcontainers-postgresql = { module =  "org.testcontainers:postgresql", version.ref = "testcontainers" }
+testcontainers-rabbit = { module =  "org.testcontainers:rabbitmq", version.ref = "testcontainers" }
+testcontainers-core = { module =  "org.testcontainers:testcontainers", version.ref = "testcontainers" }
+wiremock = { module =  "com.github.tomakehurst:wiremock-jre8", version.ref = "wiremock" }
+
+kbdd = { module =  "ru.fix:kbdd", version.ref = "kbdd" }
+koin = { module =  "io.insert-koin:koin-core", version.ref = "koin" }
+rest-assured = { module =  "io.rest-assured:rest-assured", version.ref = "restAssured" }
+rest-assured-kotlin = { module =  "io.rest-assured:kotlin-extensions", version.ref = "restAssured" }
+spring-rabbit-test = { module =  "org.springframework.amqp:spring-rabbit-test", version.ref = "springRabbitTest" }
+
+jfix-corounit-engine = { module =  "ru.fix:corounit-engine", version.ref = "corounit" }
+jfix-corounit-allure = { module =  "ru.fix:corounit-allure", version.ref = "corounit" }
+
+# Telnet deps
+testng = { module =  "org.testng:testng", version.ref = "testng" }
+commons-net = { module =  "commons-net:commons-net", version.ref = "commonsNet" }
+pact-consumer = { module =  "au.com.dius.pact.consumer:junit5", version.ref = "pact" }
+pact-provider = { module =  "au.com.dius.pact.provider:junit5", version.ref = "pact" }
+
+# Database
+postgresql = { module =  "org.postgresql:postgresql", version.ref = "postgresql" }
+liquibase = { module =  "org.liquibase:liquibase-core", version.ref = "liquibase" }
+
+# REST
+hal-explorer = { module =  "org.webjars:hal-explorer", version.ref = "halExplorer" }
+
+# resilience4j
+resilience4j-circuitbreaker = { module =  "io.github.resilience4j:resilience4j-circuitbreaker", version.ref = "resilience4jCircuitbreaker" }
+resilience4j-bulkhead = { module =  "io.github.resilience4j:resilience4j-bulkhead", version.ref = "resilience4jBulkhead" }
+
+detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
+
+[plugins]
+#detekt-formatting = { id = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detektFormatting" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlinVersion" }
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+detektd = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+
+
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
+spring-kotlin = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlinVersion" }
+
+update-dependencies = { id = "com.github.ben-manes.versions", version.ref = "updateDependencies" }
+owasp-dependencies = { id = "org.owasp.dependencycheck", version.ref = "owaspDependencies" }
+pitest = { id = "info.solidsoft.pitest", version.ref = "pitest" }
+javaTestFixtures = { id = "java-test-fixtures" }
+allure = { id = "io.qameta.allure", version.ref = "allure" }
+gatling = { id = "io.gatling.gradle", version.ref = "gatling" }
